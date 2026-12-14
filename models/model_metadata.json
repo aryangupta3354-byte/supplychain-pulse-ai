@@ -22,9 +22,10 @@
         "is_new_year"
     ],
     "limitations": [
-        "Metrics are from one-step chronological validation.",
+        "Validation metrics are from one-step chronological holdout validation.",
         "Dataset does not contain actual inventory or stock-on-hand.",
-        "Future promotions are assumed to be known for recursive forecasting."
+        "The future promotion count is entered by the dashboard user and held constant for the forecast horizon; it is not an actual future promotion schedule.",
+        "Recursive multi-day forecast error has not been measured by the 13.29% one-step WAPE."
     ],
     "forecast_method": "Recursive multi-step XGBoost forecasting",
     "future_promotion_assumption": "A user-entered constant promotion count is applied to every day in the forecast horizon."
