@@ -1,0 +1,28 @@
+{
+    "model_name": "XGBoost",
+    "model_version": "v2",
+    "store_number": 44,
+    "product_family": "GROCERY I",
+    "target": "Daily sales quantity",
+    "validation_metrics": {
+        "WAPE": "13.29%",
+        "evaluation_type": "One-step chronological holdout validation"
+    },
+    "features": [
+        "year",
+        "month",
+        "day",
+        "day_of_week",
+        "is_weekend",
+        "is_new_year",
+        "onpromotion",
+        "lag_1",
+        "lag_7",
+        "lag_30"
+    ],
+    "limitations": [
+        "Metrics are from one-step chronological validation.",
+        "Dataset does not contain actual inventory or stock-on-hand.",
+        "Future promotions are assumed to be known for recursive forecasting."
+    ]
+}
