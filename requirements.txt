@@ -1,7 +1,7 @@
-pandas
-numpy
+pandas==2.2.3
+numpy==2.4.6
 plotly
-streamlit
-xgboost
+streamlit==1.68.0
+xgboost==3.4.1
 scikit-learn
 duckdb
