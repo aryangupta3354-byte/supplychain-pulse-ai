@@ -6,7 +6,8 @@
     "target": "Daily sales quantity",
     "validation_metrics": {
         "WAPE": "13.29%",
-        "evaluation_type": "One-step chronological holdout validation"
+        "evaluation_type": "One-step chronological holdout validation",
+        "warning": "This metric is not a measured error score for recursive multi-day forecasts."
     },
     "features": [
         "year",
@@ -14,15 +15,17 @@
         "day",
         "day_of_week",
         "is_weekend",
-        "is_new_year",
         "onpromotion",
         "lag_1",
         "lag_7",
-        "lag_30"
+        "lag_30",
+        "is_new_year"
     ],
     "limitations": [
         "Metrics are from one-step chronological validation.",
         "Dataset does not contain actual inventory or stock-on-hand.",
         "Future promotions are assumed to be known for recursive forecasting."
-    ]
+    ],
+    "forecast_method": "Recursive multi-step XGBoost forecasting",
+    "future_promotion_assumption": "A user-entered constant promotion count is applied to every day in the forecast horizon."
 }
