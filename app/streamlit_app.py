@@ -247,10 +247,23 @@ fig.add_trace(
         line={"dash": "dash"},
     )
 )
+# Forecast boundary: separate line and annotation to avoid
+# Plotly datetime annotation arithmetic errors.
+forecast_boundary = last_historical_date.to_pydatetime()
+
 fig.add_vline(
-    x=last_historical_date,
+    x=forecast_boundary,
     line_dash="dot",
-    annotation_text="Forecast starts",
+)
+
+fig.add_annotation(
+    x=forecast_boundary,
+    y=1,
+    xref="x",
+    yref="paper",
+    text="Forecast starts",
+    showarrow=False,
+    yanchor="bottom",
 )
 fig.update_layout(
     title="Daily sales quantity — Store 44, GROCERY I",
