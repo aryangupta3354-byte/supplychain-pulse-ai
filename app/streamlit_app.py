@@ -12,7 +12,7 @@ st.set_page_config(
 st.title("📦 SupplyChain Pulse AI")
 st.subheader("Retail Demand Forecasting & Inventory Intelligence")
 
-DATA_PATH = "data/processed/store44_grocery1_daily.csv"
+DATA_PATH = "data/processed/store44_grocery1_daily.csv.gz"
 
 @st.cache_data
 def load_data():
